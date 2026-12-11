@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+# @zunder.name   Network
+# @zunder.prefix net
+# @zunder.help net info — everything about the connected network (Enter copies a value)
+# @zunder.help net on/off — Network On/Off, whichever applies
+# @zunder.help net wifi on/off — Wi-Fi On/Off (radio), whichever applies
+# @zunder.help net wifi scan [filter] — Scan Networks: Wi-Fi in range, Enter connects or disconnects, Ctrl+K copies or refreshes
+# @zunder.help net known [filter] — Known Networks: Wi-Fi + wired profiles, connect/disconnect/forget
+# @zunder.help net config [key value] — Network Configuration: IPv4, MAC address, Autoconnect, MTU, Metered on the connected profile
+# @zunder.help dns add <ip>[#tls-name] <name> — Add DNS Server (the `dns` plugin; with a name = DNS over TLS)
+# @zunder.help dns switch [filter] — Switch DNS (the `dns` plugin): presets and your own servers
+# Network: the Vicinae "Wifi Commander" commands on NetworkManager (Wi-Fi, known networks, config) in zunder. DNS lives in the `dns` plugin, VPN in `vpn`.
+import os, sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(sys.argv[0])), "net.d"))
+import entry
+import router
+
+
+def main(argv): entry.main(argv, router.build)
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
