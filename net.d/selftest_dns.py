@@ -135,6 +135,14 @@ def t_dns_bare_and_prefix_filtering():
     with world(resolved=ok("")): eq(router.build_dns("")[0]["hint"], "unreadable", "a failed resolvectl is distinct from a genuinely empty field")
 
 
+def t_missing_preset_file_matches_the_project_baseline_not_a_stale_default():
+    # a fresh install has never run dns-preset: current() must report whatever
+    # dns-privacy.conf actually ships as baseline (Cloudflare since 2026-12-16),
+    # not a stale pre-flip literal.
+    with world(preset=None): rows = router.build_dns("")
+    eq(rows[0]["title"], "Cloudflare", "the FileNotFoundError fallback must track the real systemd-resolved baseline")
+
+
 def t_bare_name_does_not_split_on_a_label_that_contains_the_separator():
     with world(preset=f"# preset: custom {QUAD}\n[Resolve]\n", custom=f"{QUAD} My · Server\n"):
         eq(router.build_dns("")[0]["title"], "My · Server", "a custom label containing the ' · ' join text must not be truncated")

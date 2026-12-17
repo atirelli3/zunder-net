@@ -48,7 +48,7 @@ def save_custom(lines):
 def current():
     try:
         with open(C.PRESET, encoding="utf-8") as f: m = re.match(r"# preset: (\w+)(?: (\S+))?", f.readline())
-    except FileNotFoundError: return "mullvad", ""
+    except FileNotFoundError: return "cloudflare", ""
     except (OSError, ValueError): return "unknown", ""
     if m and m.group(1) in LABELS: return m.group(1), ""
     if m and m.group(1) == "custom" and m.group(2) and dns_entry(m.group(2)): return "custom", m.group(2)
